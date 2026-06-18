@@ -7,6 +7,7 @@ const authRoutes = require("./routes/authRoutes");
 const galleryRoutes = require("./routes/galleryRoutes");
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
 connectDB();
 
@@ -35,6 +36,6 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: "Server error" });
 });
 
-app.listen(3000, () => {
-  console.log("Server started on port 3000");
+app.listen(PORT, () => {
+  console.log(`Server started on port ${PORT}`);
 });
